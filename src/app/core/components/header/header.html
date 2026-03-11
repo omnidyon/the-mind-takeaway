@@ -1,0 +1,33 @@
+<header class="header" [ngClass]="{ 'header--scrolled': scrolled(), 'header--menu-open': mobileMenuOpen() }">
+  <div class="header__container">
+    <a routerLink="/" class="header__logo" (click)="closeMobileMenu()">
+      <img src="assets/logo/logo.svg" alt="the mind takeaway." class="header__logo-svg" />
+    </a>
+
+    <nav class="header__nav" [ngClass]="{ 'header__nav--open': mobileMenuOpen() }">
+      @for (link of navLinks; track link.path) {
+        <a
+          class="header__nav-link"
+          [routerLink]="link.path"
+          routerLinkActive="header__nav-link--active"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          (click)="closeMobileMenu()"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <button
+      class="header__hamburger"
+      [ngClass]="{ 'header__hamburger--open': mobileMenuOpen() }"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="header__hamburger-line"></span>
+      <span class="header__hamburger-line"></span>
+      <span class="header__hamburger-line"></span>
+    </button>
+  </div>
+</header>

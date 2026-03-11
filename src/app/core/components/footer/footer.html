@@ -1,0 +1,55 @@
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a routerLink="/" class="footer__logo">
+          <img src="assets/logo/logo.svg" alt="the mind takeaway." class="footer__logo-svg" />
+        </a>
+        <p class="footer__tagline">
+          Leadership coaching and development for individuals, teams, and organisations.
+        </p>
+        <p class="footer__locations">Berlin &amp; London</p>
+      </div>
+
+      <div class="footer__links-group">
+        <h4 class="footer__links-title">Company</h4>
+        <nav class="footer__links">
+          @for (link of footerLinks.company; track link.path) {
+            <a [routerLink]="link.path" class="footer__link">{{ link.label }}</a>
+          }
+        </nav>
+      </div>
+
+      <div class="footer__links-group">
+        <h4 class="footer__links-title">Resources</h4>
+        <nav class="footer__links">
+          @for (link of footerLinks.resources; track link.path) {
+            <a [routerLink]="link.path" class="footer__link">{{ link.label }}</a>
+          }
+        </nav>
+      </div>
+
+      <div class="footer__links-group">
+        <h4 class="footer__links-title">Connect</h4>
+        <div class="footer__socials">
+          <a [href]="socialLinks.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer__social-link">LinkedIn</a>
+          <a [href]="socialLinks.facebook" target="_blank" rel="noopener" aria-label="Facebook" class="footer__social-link">Facebook</a>
+          <a [href]="socialLinks.instagram" target="_blank" rel="noopener" aria-label="Instagram" class="footer__social-link">Instagram</a>
+          <a [href]="socialLinks.youtube" target="_blank" rel="noopener" aria-label="YouTube" class="footer__social-link">YouTube</a>
+          <a [href]="socialLinks.spotify" target="_blank" rel="noopener" aria-label="Spotify" class="footer__social-link">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        &copy; {{ currentYear }} {{ company.name }}. All rights reserved.
+      </p>
+      <nav class="footer__legal">
+        @for (link of footerLinks.legal; track link.path) {
+          <a [routerLink]="link.path" class="footer__legal-link">{{ link.label }}</a>
+        }
+      </nav>
+    </div>
+  </div>
+</footer>
