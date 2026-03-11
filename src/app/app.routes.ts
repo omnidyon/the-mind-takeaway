@@ -1,3 +1,56 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./features/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'about',
+    loadComponent: () => import('./features/about/about').then((m) => m.About),
+  },
+  {
+    path: 'services',
+    loadComponent: () => import('./features/services/services').then((m) => m.Services),
+  },
+  {
+    path: 'training',
+    loadComponent: () => import('./features/training/training').then((m) => m.Training),
+  },
+  {
+    path: 'leadership-development',
+    loadComponent: () =>
+      import('./features/leadership-development/leadership-development').then(
+        (m) => m.LeadershipDevelopment
+      ),
+  },
+  {
+    path: 'retreat',
+    loadComponent: () => import('./features/retreat/retreat').then((m) => m.Retreat),
+  },
+  {
+    path: 'podcast',
+    loadComponent: () => import('./features/podcast/podcast').then((m) => m.Podcast),
+  },
+  {
+    path: 'testimonials',
+    loadComponent: () =>
+      import('./features/testimonials/testimonials').then((m) => m.Testimonials),
+  },
+  {
+    path: 'contact',
+    loadComponent: () => import('./features/contact/contact').then((m) => m.Contact),
+  },
+  {
+    path: 'terms',
+    loadComponent: () => import('./features/terms/terms').then((m) => m.Terms),
+  },
+  {
+    path: 'privacy',
+    loadComponent: () => import('./features/privacy/privacy').then((m) => m.Privacy),
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];
