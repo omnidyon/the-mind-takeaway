@@ -1,19 +1,23 @@
 @use 'app/styles/declarations' as *;
 
 // ============================================================
-// Hero
+// Hero — Full-bleed vineyard
 // ============================================================
 .retreat-hero {
   position: relative;
-  height: 500px;
+  height: 80vh;
+  min-height: 500px;
+  max-height: 800px;
   overflow: hidden;
 
   @include tablet {
-    height: 400px;
+    height: 60vh;
+    min-height: 400px;
   }
 
   @include mobile {
-    height: 320px;
+    height: 50vh;
+    min-height: 320px;
   }
 
   &__image {
@@ -25,42 +29,58 @@
   &__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.2) 100%);
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.1) 60%,
+      transparent 100%
+    );
     display: flex;
     align-items: flex-end;
-    padding-bottom: var(--space-3xl);
+    padding-bottom: var(--space-4xl);
+
+    @include mobile {
+      padding-bottom: var(--space-2xl);
+    }
   }
 
   &__title {
-    font-size: var(--font-size-4xl);
+    font-size: var(--font-size-5xl);
     font-weight: var(--font-weight-light);
     color: var(--color-white);
     margin: 0 0 var(--space-sm);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 
     @include tablet {
-      font-size: var(--font-size-3xl);
+      font-size: var(--font-size-4xl);
     }
 
     @include mobile {
-      font-size: var(--font-size-2xl);
+      font-size: var(--font-size-3xl);
     }
   }
 
   &__subtitle {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-light);
     color: rgba(255, 255, 255, 0.85);
     margin: 0;
-    max-width: 500px;
+    letter-spacing: 0.05em;
+
+    @include mobile {
+      font-size: var(--font-size-base);
+    }
   }
 }
 
 // ============================================================
-// Introduction
+// Editorial Intro — Asymmetric two-column
 // ============================================================
 .retreat-intro {
   &__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.2fr;
     gap: var(--space-3xl);
     align-items: center;
 
@@ -70,118 +90,399 @@
     }
   }
 
-  &__content {
+  &__text {
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
-
-    p {
-      font-size: var(--font-size-base);
-      color: var(--color-text-primary);
-      line-height: var(--line-height-relaxed);
-      margin: 0;
-    }
   }
 
-  &__heading {
-    font-size: var(--font-size-2xl);
+  &__location {
+    font-size: var(--font-size-3xl);
     font-weight: var(--font-weight-light);
     color: var(--color-text-heading);
     margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    @include mobile {
+      font-size: var(--font-size-2xl);
+    }
   }
 
-  &__image-wrapper {
-    border-radius: var(--border-radius-lg);
+  &__body {
+    font-size: var(--font-size-md);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+  }
+
+  &__photo {
     overflow: hidden;
-    box-shadow: var(--shadow-lg);
-  }
 
-  &__image {
-    width: 100%;
-    height: auto;
-    display: block;
+    img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+
+      @include tablet {
+        height: 400px;
+      }
+
+      @include mobile {
+        height: 300px;
+      }
+    }
   }
 }
 
 // ============================================================
-// Venue
+// What to Expect — Accent strip
 // ============================================================
-.retreat-venue {
-  &__description {
-    font-size: var(--font-size-base);
-    color: var(--color-text-primary);
-    line-height: var(--line-height-relaxed);
-    max-width: 700px;
-    margin: 0 auto var(--space-3xl);
+.retreat-expect {
+  background-color: var(--color-bg-dark);
+  padding: var(--space-3xl) 0;
+
+  &__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-white);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 var(--space-2xl);
     text-align: center;
   }
 
-  &__gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-lg);
+  &__items {
+    display: flex;
+    justify-content: center;
+    gap: 0;
 
     @include tablet {
-      grid-template-columns: 1fr;
+      flex-wrap: wrap;
+      gap: var(--space-md) 0;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
       gap: var(--space-md);
     }
   }
 
-  &__photo {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    border-radius: var(--border-radius-md);
-    box-shadow: var(--shadow-lg);
-    transition: box-shadow var(--transition-fast);
+  &__item {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-light);
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    padding: 0 var(--space-xl);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.02em;
 
-    &:hover {
-      box-shadow: var(--shadow-xl);
+    &:last-child {
+      border-right: none;
     }
 
     @include mobile {
-      height: 220px;
+      border-right: none;
+      padding: 0;
+    }
+  }
+
+  &__disclaimer {
+    font-size: var(--font-size-sm);
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    margin: var(--space-2xl) auto 0;
+    max-width: 700px;
+    line-height: var(--line-height-relaxed);
+  }
+}
+
+// ============================================================
+// Photo Mosaics — Asymmetric grids
+// ============================================================
+.retreat-mosaic {
+  &__heading {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-xl);
+    text-align: center;
+  }
+
+  &__figure {
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    &:hover img {
+      transform: scale(1.03);
+    }
+
+    figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: var(--space-md) var(--space-lg);
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+      color: var(--color-white);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-light);
+      letter-spacing: 0.04em;
+    }
+  }
+
+  // --- Surroundings mosaic: 3-col with one tall item ---
+  &__grid--surroundings {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 280px;
+    gap: 4px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 240px;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      grid-auto-rows: 260px;
+    }
+
+    .retreat-mosaic__figure--tall {
+      grid-row: span 2;
+
+      @include mobile {
+        grid-row: span 1;
+      }
+    }
+  }
+
+  // --- Interiors mosaic: mixed wide + regular ---
+  &--interiors {
+    padding: var(--space-3xl) 0 0;
+  }
+
+  &__grid--interiors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 320px;
+    gap: 4px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 260px;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      grid-auto-rows: 280px;
+    }
+
+    .retreat-mosaic__figure--wide {
+      grid-column: span 2;
+
+      @include mobile {
+        grid-column: span 1;
+      }
     }
   }
 }
 
 // ============================================================
-// What to Expect
+// Your Hosts
 // ============================================================
-.retreat-expect {
+.retreat-hosts {
   &__grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-xl);
+    grid-template-columns: 380px 1fr;
+    gap: var(--space-3xl);
+    align-items: center;
+
+    @include tablet {
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-xl);
+    }
 
     @include mobile {
       grid-template-columns: 1fr;
+      text-align: center;
     }
   }
 
-  &__item {
-    background-color: var(--color-bg-primary);
-    padding: var(--space-2xl);
+  &__photo {
+    overflow: hidden;
     border-radius: var(--border-radius-md);
-    box-shadow: var(--shadow-lg);
-    transition: box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-xl);
 
-    &:hover {
-      box-shadow: var(--shadow-xl);
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    @include mobile {
+      max-width: 280px;
+      margin: 0 auto;
     }
   }
 
-  &__item-title {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-medium);
+  &__title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-light);
     color: var(--color-text-heading);
-    margin: 0 0 var(--space-md);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 var(--space-lg);
+
+    @include mobile {
+      font-size: var(--font-size-xl);
+    }
   }
 
-  &__item-text {
+  &__text {
+    p {
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      line-height: var(--line-height-relaxed);
+      margin: 0 0 var(--space-md);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// ============================================================
+// Retreat Location — Text + full-bleed photo spread
+// ============================================================
+.retreat-location {
+  &__title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-xl);
+    text-align: center;
+  }
+
+  &__body {
     font-size: var(--font-size-base);
     color: var(--color-text-primary);
     line-height: var(--line-height-relaxed);
-    margin: 0;
+    max-width: 800px;
+    margin: 0 auto var(--space-3xl);
+    text-align: center;
   }
+
+  &__spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+
+      @include tablet {
+        height: 300px;
+      }
+
+      @include mobile {
+        height: 260px;
+      }
+    }
+  }
+}
+
+// ============================================================
+// Retreat Offering — Two-column includes/excludes
+// ============================================================
+.retreat-offering {
+  background-color: var(--color-bg-secondary);
+
+  &__title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-2xl);
+    text-align: center;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    max-width: 800px;
+    margin: 0 auto;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  &__heading {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0 0 var(--space-lg);
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    li {
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      line-height: var(--line-height-relaxed);
+      padding-left: var(--space-lg);
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 8px;
+        height: 1px;
+        background-color: var(--color-primary);
+      }
+    }
+  }
+}
+
+// ============================================================
+// Booking CTA
+// ============================================================
+.retreat-cta {
+  padding: var(--space-3xl) 0;
+  text-align: center;
 }
