@@ -13,11 +13,7 @@ export const routes: Routes = [
     path: 'services',
     loadComponent: () => import('./features/services/services').then((m) => m.Services),
   },
-  {
-    path: 'training',
-    loadComponent: () => import('./features/training/training').then((m) => m.Training),
-  },
-  {
+{
     path: 'leadership-development',
     loadComponent: () =>
       import('./features/leadership-development/leadership-development').then(
@@ -48,6 +44,11 @@ export const routes: Routes = [
   {
     path: 'privacy',
     loadComponent: () => import('./features/privacy/privacy').then((m) => m.Privacy),
+  },
+  {
+    path: 'ldp-case-study',
+    loadComponent: () =>
+      import('./features/case-study-ldp/case-study-ldp').then((m) => m.CaseStudyLdp),
   },
   {
     path: '**',

@@ -1,6 +1,264 @@
-<section class="home">
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__container container">
+    <img src="assets/logo/logo.svg" alt="the mind takeaway." class="hero__logo" />
+    <p class="hero__locations">Manchester, Berlin, Dubai</p>
+    <p class="hero__description">
+      We provide leadership development and upskilling through training, coaching,
+      and mentoring for large companies, startups, and individuals.
+    </p>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section section--alt about-section">
   <div class="container">
-    <h1>Home</h1>
-    <p>Home page coming soon.</p>
+    <div class="about-columns">
+      <div class="about-columns__col">
+        <p>
+          At The Mind Takeaway, we specialise in leadership development through experiential
+          learning, coaching, and mentoring. We empower individuals, teams, and organisations
+          to create lasting change, develop in-demand skills, enhance communication and
+          collaboration, and foster an inclusive company culture.
+        </p>
+      </div>
+      <div class="about-columns__col">
+        <p>
+          Our customised programs and hands-on approach equip leaders with the skills and
+          mindset to drive positive change and achieve their desired outcomes. With a focus on
+          transformational leadership, we help our clients thrive in today's dynamic business
+          environment.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Target Audience -->
+<section class="section audience-section">
+  <div class="container">
+    <p class="audience-section__intro">If you find your needs listed below, we can help you:</p>
+    <div class="audience-cards">
+      <div class="audience-card">
+        <h3 class="audience-card__title">Large Organisations</h3>
+        <ul class="audience-card__list">
+          <li>There is a requirement to future-proof your organisation by upskilling your employees due to the rapid growth of AI.</li>
+          <li>A culture of not challenging each other to do better and avoiding difficult conversations.</li>
+          <li>Experiencing rapid growth, a high recruitment volume and a need for more experienced people managers.</li>
+          <li>Teams that suffer from poor productivity, low psychological safety and a lack of performance and trust.</li>
+          <li>They want to make a tangible difference in DEI and ensure everyone lives by the correct values with measurable progress.</li>
+          <li>They want to improve their consistency and alignment in management style and quality.</li>
+          <li>They require help hiring and retaining your best people.</li>
+        </ul>
+      </div>
+      <div class="audience-card">
+        <h3 class="audience-card__title">Start-Ups, Scale-Ups &amp; Incubators</h3>
+        <ul class="audience-card__list">
+          <li>They want to prevent inexperienced founders and people managers from turning to outdated leadership practices such as micro-management and poor communication.</li>
+          <li>They want to scale consistently whilst aligning with growth and building the right culture and community.</li>
+          <li>They require leadership development, coaching and support for their incubators and accelerators to give founders the best possible chance at success without the human cost of high stress and burnout.</li>
+          <li>Their teams need better productivity, low psychological safety and a lack of performance and trust.</li>
+          <li>Wanting to make a tangible difference in DEI and ensure everyone lives by the correct values with measurable progress.</li>
+          <li>Wanting to improve their consistency and alignment in management style and quality.</li>
+          <li>They require help hiring and retaining your best people.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Services -->
+<section class="section section--alt services-section">
+  <div class="container">
+    <app-section-heading title="Our Services" />
+    <div class="services-grid">
+      @for (service of services; track service.id) {
+        <div class="service-card">
+          <div class="service-card__image-wrapper">
+            <img
+              [src]="service.image"
+              [alt]="service.title"
+              class="service-card__image"
+              loading="lazy"
+            />
+          </div>
+          <h3 class="service-card__title">{{ service.title }}</h3>
+          <app-button [href]="'/services'" variant="text">Read more...</app-button>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Case Study -->
+<section class="section case-study-section">
+  <div class="container">
+    <div class="case-study">
+      <div class="case-study__image-wrapper">
+        <img
+          src="assets/images/home-photo-1.jpg"
+          alt="Leadership Development Programme Case Study"
+          class="case-study__image"
+          loading="lazy"
+        />
+      </div>
+      <div class="case-study__content">
+        <span class="case-study__label">Case Study</span>
+        <p class="case-study__description">How we increased leader's confidence, improved vital skills gaps and boosted employee satisfaction in six months for a Leading Toy Manufacturing Company.</p>
+        <app-button href="/ldp-case-study">Download</app-button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Podcast -->
+<section class="section podcast-section">
+  <div class="container">
+    <app-section-heading title="Listen to Our Podcasts" />
+    <div class="podcast-highlight">
+      <div class="podcast-highlight__card">
+        <img
+          src="assets/podcast/social-5.png"
+          alt="The Mind Takeaway Podcast"
+          class="podcast-highlight__image"
+          loading="lazy"
+        />
+        <p class="podcast-highlight__description">
+          The podcast that helps you develop your leadership skills and create a thriving
+          workplace culture.
+        </p>
+        <app-button href="/podcast">Browse Episodes</app-button>
+      </div>
+      <div class="podcast-highlight__card">
+        <img
+          src="assets/podcast/youtube-thumb.png"
+          alt="Unlearning Labels Podcast"
+          class="podcast-highlight__image"
+          loading="lazy"
+        />
+        <p class="podcast-highlight__description">
+          Exploring how to create diverse and inclusive safe spaces for teams to feel valued
+          and do their best work.
+        </p>
+        <app-button href="/podcast" variant="outline">Read more</app-button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publication -->
+<section class="section section--alt publication-section">
+  <div class="container">
+    <div class="publication">
+      <div class="publication__image-wrapper">
+        <img
+          src="assets/images/book-cover.png"
+          alt="Diversity and Inclusion in the Start-Up Ecosystem book cover"
+          class="publication__image"
+          loading="lazy"
+        />
+      </div>
+      <div class="publication__content">
+        <h3 class="publication-section__label">Recent Publication</h3>
+        <p class="publication-section__title">Diversity and Inclusion in the Start-Up Ecosystem</p>
+        <p class="publication-section__description">
+          Our co-founder Peter Griffiths published a chapter titled
+          <em>Importance of Being Yourself—Awareness and Understanding in Leadership</em>
+          in the book <em>Diversity and Inclusion in the Start-Up Ecosystem</em>.
+          With Dr.Kakoli Sen, Surekha Routray, Dr. Nayan Mitra (PhD), Yanire Braña
+          and Gordana Ćorić. The book is part of the series Responsible Leadership
+          and Sustainable Management (RLSM) published by Springer Nature.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials-section">
+  <div class="container">
+    @if (currentTestimonial(); as testimonial) {
+      <div class="testimonial-box">
+        @if (testimonial.photo) {
+          <img
+            [src]="testimonial.photo"
+            [alt]="testimonial.name"
+            class="testimonial-box__photo"
+            loading="lazy"
+          />
+        }
+        <div class="testimonial-box__content">
+          <blockquote class="testimonial-box__quote" [innerHTML]="testimonial.quote"></blockquote>
+          <p class="testimonial-box__name">
+            {{ testimonial.name }}
+            @if (testimonial.role) {
+              <span class="testimonial-box__role">, {{ testimonial.role }}</span>
+            }
+            @if (testimonial.company) {
+              <span class="testimonial-box__company">, {{ testimonial.company }}</span>
+            }
+          </p>
+        </div>
+      </div>
+    }
+    <div class="testimonial-dots">
+      @for (t of testimonials; track t.id; let i = $index) {
+        <button
+          class="testimonial-dots__dot"
+          [class.testimonial-dots__dot--active]="i === currentTestimonialIndex()"
+          (click)="currentTestimonialIndex.set(i)"
+          [attr.aria-label]="'Show testimonial from ' + t.name"
+        ></button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Client Logos -->
+<section class="section clients-section">
+  <div class="container">
+    <p class="clients-section__heading">
+      Some of the companies and organisations we have worked with:
+    </p>
+  </div>
+  <div class="clients-section__marquee">
+    <div class="clients-section__track">
+      @for (client of clients; track client.name) {
+        <img
+          [src]="client.logo"
+          [alt]="client.name"
+          class="clients-section__logo"
+          loading="lazy"
+        />
+      }
+      @for (client of clients; track client.name + '-dup') {
+        <img
+          [src]="client.logo"
+          [alt]="client.name"
+          class="clients-section__logo"
+          loading="lazy"
+          aria-hidden="true"
+        />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section section--alt newsletter-section">
+  <div class="container">
+    <div class="newsletter">
+      <p class="newsletter__heading">Get our newsletter</p>
+      <form class="newsletter__form" (submit)="$event.preventDefault()">
+        <input
+          type="email"
+          class="newsletter__input"
+          placeholder="Email"
+          [value]="newsletterEmail()"
+          (input)="newsletterEmail.set($any($event.target).value)"
+        />
+        <button type="submit" class="newsletter__button">Subscribe</button>
+      </form>
+    </div>
   </div>
 </section>

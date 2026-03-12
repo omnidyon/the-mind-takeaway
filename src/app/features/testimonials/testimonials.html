@@ -1,6 +1,43 @@
-<section class="testimonials">
+<!-- Intro -->
+<section class="section testimonials-intro">
   <div class="container">
-    <h1>Testimonials</h1>
-    <p>Testimonials page coming soon.</p>
+    <h1 class="testimonials-intro__title">Testimonials</h1>
+    <p class="testimonials-intro__text">
+      Read what our clients have said about their experience of working with us.
+    </p>
+  </div>
+</section>
+
+<!-- Testimonials List -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="testimonials-list">
+      @for (testimonial of testimonials; track testimonial.id) {
+        <div class="testimonial-card">
+          @if (testimonial.photo) {
+            <div class="testimonial-card__photo-wrapper">
+              <img
+                [src]="testimonial.photo"
+                [alt]="testimonial.name"
+                class="testimonial-card__photo"
+                loading="lazy"
+              />
+            </div>
+          }
+          <div class="testimonial-card__content">
+            <h2 class="testimonial-card__name">
+              {{ testimonial.name }}
+              @if (testimonial.role) {
+                <span class="testimonial-card__role">, {{ testimonial.role }}</span>
+              }
+              @if (testimonial.company) {
+                <span class="testimonial-card__company">, {{ testimonial.company }}</span>
+              }
+            </h2>
+            <blockquote class="testimonial-card__quote" [innerHTML]="testimonial.quote"></blockquote>
+          </div>
+        </div>
+      }
+    </div>
   </div>
 </section>

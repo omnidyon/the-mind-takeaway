@@ -37,15 +37,7 @@ export const SEO_CONFIG: Record<string, SeoMetaDefinition> = {
     canonicalUrl: `${BASE_URL}/services`,
     ogUrl: `${BASE_URL}/services`,
   },
-  '/training': {
-    ...defaults,
-    title: 'Training & Workshops — The Mind Takeaway',
-    description:
-      'Customised workshops and training to develop essential leadership skills, create safe workplaces, and engage entire organisations.',
-    canonicalUrl: `${BASE_URL}/training`,
-    ogUrl: `${BASE_URL}/training`,
-  },
-  '/leadership-development': {
+'/leadership-development': {
     ...defaults,
     title: 'Leadership Development Programs — The Mind Takeaway',
     description:

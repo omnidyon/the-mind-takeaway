@@ -27,8 +27,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Services', path: '/services' },
-  { label: 'Training', path: '/training' },
-  { label: 'Retreat', path: '/retreat' },
+{ label: 'Retreat', path: '/retreat' },
   { label: 'Podcast', path: '/podcast' },
   { label: 'Contact', path: '/contact' },
 ];

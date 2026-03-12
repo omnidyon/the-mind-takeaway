@@ -1,0 +1,34 @@
+@use 'app/styles/declarations' as *;
+
+.cta {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  padding: var(--space-4xl) 0;
+
+  &__container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  &__title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-light);
+    margin: 0;
+
+    @include mobile {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  &__text {
+    font-size: var(--font-size-md);
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 500px;
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--space-md);
+  }
+}

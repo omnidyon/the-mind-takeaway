@@ -1,0 +1,62 @@
+<div class="case-study-split">
+  <!-- Left Column: Content -->
+  <div class="case-study-split__left">
+    <div class="case-study-split__left-content">
+      <h1 class="case-study-split__title">Leadership Development Programme</h1>
+      <p class="case-study-split__subtitle">Download the Case Study</p>
+
+      <div class="case-study-split__block">
+        <h2 class="case-study-split__heading">A Results-Driven Method with a Focus on Experiential Learning</h2>
+        <p class="case-study-split__description">
+          How we increased leader's confidence, improved vital skills gaps and boosted
+          employee satisfaction in six months for a Leading Toy Manufacturing Company.
+        </p>
+      </div>
+
+      <div class="case-study-split__block">
+        <h3 class="case-study-split__stat-title">Over 90% Training Satisfaction Rate</h3>
+        <p class="case-study-split__stat-text">
+          Every participant evaluated the training as valuable, with an overall 90% rating
+          indicating that the training had delivered concrete results and practical skills
+          ready for immediate application to enhance operational outcomes.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Image with Form overlaid -->
+  <div class="case-study-split__right">
+    <img
+      src="assets/images/case-study-ldp.png"
+      alt="The Mind Takeaway Case Study - Leadership Development"
+      class="case-study-split__image"
+      loading="lazy"
+    />
+    <div class="case-study-split__form-card">
+      <h2 class="case-study-split__form-title">Access Leadership Development Case Study</h2>
+      @if (!submitted()) {
+        <form class="case-study-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="case-study-form__field">
+            <label for="firstName">First Name</label>
+            <input id="firstName" type="text" formControlName="firstName" />
+          </div>
+          <div class="case-study-form__field">
+            <label for="lastName">Last Name</label>
+            <input id="lastName" type="text" formControlName="lastName" />
+          </div>
+          <div class="case-study-form__field">
+            <label for="email">Email *</label>
+            <input id="email" type="email" formControlName="email" />
+          </div>
+          <p class="case-study-form__note">
+            By submitting your email, you are giving us permission to send you our news letter.
+            Don't worry it arrives only once or twice per month as we don't like spam either!
+          </p>
+          <app-button type="submit">Access the Case Study</app-button>
+        </form>
+      } @else {
+        <p class="case-study-form__success">Thanks for submitting!</p>
+      }
+    </div>
+  </div>
+</div>

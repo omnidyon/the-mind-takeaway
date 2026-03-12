@@ -1,0 +1,42 @@
+@use 'app/styles/declarations' as *;
+
+.section-heading {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+
+  &--left {
+    text-align: left;
+
+    .section-heading__accent {
+      margin-left: 0;
+    }
+  }
+
+  &__title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-heading);
+    line-height: var(--line-height-tight);
+    margin: 0;
+
+    @include mobile {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  &__accent {
+    width: 48px;
+    height: 3px;
+    background-color: var(--color-primary);
+    margin: var(--space-md) auto 0;
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    max-width: 600px;
+    margin: var(--space-md) auto 0;
+  }
+}

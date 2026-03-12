@@ -1,0 +1,9 @@
+<section class="cta">
+  <div class="cta__container container">
+    <h2 class="cta__title">{{ title() }}</h2>
+    @if (text()) {
+      <p class="cta__text">{{ text() }}</p>
+    }
+    <app-button [href]="buttonLink()">{{ buttonLabel() }}</app-button>
+  </div>
+</section>
