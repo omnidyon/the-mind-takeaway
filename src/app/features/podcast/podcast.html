@@ -30,69 +30,58 @@
   </div>
 </section>
 
-<!-- Episodes -->
+<!-- Search -->
+<section class="podcast-search">
+  <div class="container">
+    <div class="podcast-search__bar">
+      <svg class="podcast-search__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input
+        type="text"
+        class="podcast-search__input"
+        placeholder="Search podcasts"
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Episodes Grid -->
 <section class="section section--alt podcast-episodes">
   <div class="container">
-    <app-section-heading title="Recent Episodes" />
-    <div class="episodes-list">
-      @for (episode of episodes; track episode.id) {
-        <div
-          class="episode-card"
-          [class.episode-card--active]="selectedEpisode()?.id === episode.id"
-        >
-          <button
-            class="episode-card__header"
-            (click)="selectEpisode(episode)"
-            [attr.aria-expanded]="selectedEpisode()?.id === episode.id"
-          >
-            <div class="episode-card__info">
-              <h3 class="episode-card__title">{{ episode.title }}</h3>
-              <div class="episode-card__meta">
-                <span class="episode-card__date">{{ formatDate(episode.date) }}</span>
-                <span class="episode-card__duration">{{ episode.duration }}</span>
-                @if (episode.location) {
-                  <span class="episode-card__location">{{ episode.location }}</span>
-                }
-              </div>
-              @if (episode.guests && episode.guests.length) {
-                <p class="episode-card__guests">
-                  with {{ episode.guests!.join(', ') }}
-                </p>
-              }
-            </div>
-            <svg
-              class="episode-card__chevron"
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-
-          @if (selectedEpisode()?.id === episode.id) {
-            <div class="episode-card__body">
-              @if (episode.description) {
-                <p class="episode-card__description">{{ episode.description }}</p>
-              }
-              @if (episode.spotifyId) {
-                <iframe
-                  class="episode-card__player"
-                  [src]="getEmbedUrl(episode)"
-                  width="100%"
-                  height="152"
-                  frameBorder="0"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"
-                ></iframe>
-              }
-            </div>
-          }
+    <div class="episodes-grid">
+      @for (episode of visibleEpisodes(); track episode.id) {
+        <div class="episode-card">
+          <div class="episode-card__thumb-wrapper">
+            @if (episode.thumbnail) {
+              <img
+                [src]="episode.thumbnail"
+                [alt]="episode.title"
+                class="episode-card__thumb"
+                loading="lazy"
+              />
+            }
+          </div>
+          <div class="episode-card__content">
+            <h3 class="episode-card__title">{{ episode.title }}</h3>
+            <p class="episode-card__meta">
+              {{ formatDate(episode.date) }} · {{ episode.duration }}
+            </p>
+            @if (episode.description) {
+              <p class="episode-card__description">{{ episode.description }}</p>
+            }
+          </div>
         </div>
       }
     </div>
+
+    @if (hasMore()) {
+      <div class="podcast-episodes__load-more">
+        <app-button variant="outline" (click)="loadMore()">Load More</app-button>
+      </div>
+    }
   </div>
 </section>
