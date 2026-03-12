@@ -1,6 +1,87 @@
-<section class="podcast">
+<!-- Hero -->
+<section class="section podcast-hero">
   <div class="container">
-    <h1>Podcast</h1>
-    <p>Podcast page coming soon.</p>
+    <div class="podcast-hero__grid">
+      <img
+        src="assets/podcast/social-5.png"
+        alt="The Mind Takeaway Podcast"
+        class="podcast-hero__cover"
+      />
+      <div class="podcast-hero__content">
+        <h1 class="podcast-hero__title">The Mind Takeaway Podcast</h1>
+        <p class="podcast-hero__hosts">Peter &amp; Mira</p>
+        <div class="podcast-hero__platforms">
+          <app-button [href]="spotifyShowUrl" [external]="true" variant="primary">
+            Listen on Spotify
+          </app-button>
+          <app-button [href]="applePodcastsUrl" [external]="true" variant="outline">
+            Apple Podcasts
+          </app-button>
+        </div>
+        <p class="podcast-hero__description">
+          The Mind Takeaway podcast empowers listeners to develop their leadership skills and
+          cultivate a thriving workplace culture by sharing valuable insights on leadership,
+          collaboration, and creativity. Mira and Peter often create episodes in interesting
+          locations for their work, reflecting on the insights gained from coaching leaders,
+          teams, and businesses.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search -->
+<section class="podcast-search">
+  <div class="container">
+    <div class="podcast-search__bar">
+      <svg class="podcast-search__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input
+        type="text"
+        class="podcast-search__input"
+        placeholder="Search podcasts"
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Episodes Grid -->
+<section class="section section--alt podcast-episodes">
+  <div class="container">
+    <div class="episodes-grid">
+      @for (episode of visibleEpisodes(); track episode.id) {
+        <div class="episode-card">
+          <div class="episode-card__thumb-wrapper">
+            @if (episode.thumbnail) {
+              <img
+                [src]="episode.thumbnail"
+                [alt]="episode.title"
+                class="episode-card__thumb"
+                loading="lazy"
+              />
+            }
+          </div>
+          <div class="episode-card__content">
+            <h3 class="episode-card__title">{{ episode.title }}</h3>
+            <p class="episode-card__meta">
+              {{ formatDate(episode.date) }} · {{ episode.duration }}
+            </p>
+            @if (episode.description) {
+              <p class="episode-card__description">{{ episode.description }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (hasMore()) {
+      <div class="podcast-episodes__load-more">
+        <app-button variant="outline" (click)="loadMore()">Load More</app-button>
+      </div>
+    }
   </div>
 </section>
