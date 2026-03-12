@@ -1,6 +1,98 @@
-<section class="podcast">
+<!-- Hero -->
+<section class="section podcast-hero">
   <div class="container">
-    <h1>Podcast</h1>
-    <p>Podcast page coming soon.</p>
+    <div class="podcast-hero__grid">
+      <img
+        src="assets/podcast/social-5.png"
+        alt="The Mind Takeaway Podcast"
+        class="podcast-hero__cover"
+      />
+      <div class="podcast-hero__content">
+        <h1 class="podcast-hero__title">The Mind Takeaway Podcast</h1>
+        <p class="podcast-hero__hosts">Peter &amp; Mira</p>
+        <div class="podcast-hero__platforms">
+          <app-button [href]="spotifyShowUrl" [external]="true" variant="primary">
+            Listen on Spotify
+          </app-button>
+          <app-button [href]="applePodcastsUrl" [external]="true" variant="outline">
+            Apple Podcasts
+          </app-button>
+        </div>
+        <p class="podcast-hero__description">
+          The Mind Takeaway podcast empowers listeners to develop their leadership skills and
+          cultivate a thriving workplace culture by sharing valuable insights on leadership,
+          collaboration, and creativity. Mira and Peter often create episodes in interesting
+          locations for their work, reflecting on the insights gained from coaching leaders,
+          teams, and businesses.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Episodes -->
+<section class="section section--alt podcast-episodes">
+  <div class="container">
+    <app-section-heading title="Recent Episodes" />
+    <div class="episodes-list">
+      @for (episode of episodes; track episode.id) {
+        <div
+          class="episode-card"
+          [class.episode-card--active]="selectedEpisode()?.id === episode.id"
+        >
+          <button
+            class="episode-card__header"
+            (click)="selectEpisode(episode)"
+            [attr.aria-expanded]="selectedEpisode()?.id === episode.id"
+          >
+            <div class="episode-card__info">
+              <h3 class="episode-card__title">{{ episode.title }}</h3>
+              <div class="episode-card__meta">
+                <span class="episode-card__date">{{ formatDate(episode.date) }}</span>
+                <span class="episode-card__duration">{{ episode.duration }}</span>
+                @if (episode.location) {
+                  <span class="episode-card__location">{{ episode.location }}</span>
+                }
+              </div>
+              @if (episode.guests && episode.guests.length) {
+                <p class="episode-card__guests">
+                  with {{ episode.guests!.join(', ') }}
+                </p>
+              }
+            </div>
+            <svg
+              class="episode-card__chevron"
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          @if (selectedEpisode()?.id === episode.id) {
+            <div class="episode-card__body">
+              @if (episode.description) {
+                <p class="episode-card__description">{{ episode.description }}</p>
+              }
+              @if (episode.spotifyId) {
+                <iframe
+                  class="episode-card__player"
+                  [src]="getEmbedUrl(episode)"
+                  width="100%"
+                  height="152"
+                  frameBorder="0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                ></iframe>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
   </div>
 </section>
