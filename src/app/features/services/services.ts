@@ -7,7 +7,7 @@ import { Service } from '../../core/models/service.model';
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [Button, SectionHeading],
+  // imports: [Button, SectionHeading],
   templateUrl: './services.html',
   styleUrl: './services.scss',
 })

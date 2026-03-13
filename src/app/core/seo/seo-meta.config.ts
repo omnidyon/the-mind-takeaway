@@ -91,6 +91,31 @@ export const SEO_CONFIG: Record<string, SeoMetaDefinition> = {
     canonicalUrl: `${BASE_URL}/privacy`,
     ogUrl: `${BASE_URL}/privacy`,
   },
+  '/ldp-case-study': {
+    ...defaults,
+    title: 'Leadership Development Case Study — The Mind Takeaway',
+    description:
+      'See how The Mind Takeaway delivered a leadership development program that transformed team performance and engagement.',
+    canonicalUrl: `${BASE_URL}/ldp-case-study`,
+    ogUrl: `${BASE_URL}/ldp-case-study`,
+  },
+  '/mira-culic': {
+    ...defaults,
+    title: 'Mira Culic — Transformational & Leadership Coach',
+    description:
+      'Mira Culic Griffiths is a transformational and leadership coach, co-founder of The Mind Takeaway, with a background in physiotherapy, psychotherapy, and counselling.',
+    canonicalUrl: `${BASE_URL}/mira-culic`,
+    ogUrl: `${BASE_URL}/mira-culic`,
+  },
+  '/peter-griffiths': {
+    ...defaults,
+    title: 'Peter Griffiths — Leadership Coach & Creativity Consultant',
+    description:
+      'Peter Griffiths is a leadership coach, creativity and innovation consultant, and co-founder of The Mind Takeaway. Certified Mentor at the European Innovation Council.',
+    canonicalUrl: `${BASE_URL}/peter-griffiths`,
+    ogUrl: `${BASE_URL}/peter-griffiths`,
+  },
 };
 
 export const DEFAULT_SEO: SeoMetaDefinition = defaults;
+export const BASE_SEO_URL = BASE_URL;

@@ -26,10 +26,12 @@ export class Header implements OnDestroy {
 
   constructor() {
     afterNextRender(() => {
-      this.scrollListener = () => {
-        this.scrolled.set(window.scrollY > 20);
-      };
-      window.addEventListener('scroll', this.scrollListener, { passive: true });
+      if (isPlatformBrowser(this.platformId)) {
+        this.scrollListener = () => {
+          this.scrolled.set(window.scrollY > 20);
+        };
+        window.addEventListener('scroll', this.scrollListener, { passive: true });
+      }
     });
   }
 

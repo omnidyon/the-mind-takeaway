@@ -1,3 +1,61 @@
-.terms {
-  padding: var(--space-4xl) 0;
+@use 'app/styles/declarations' as *;
+
+.legal-page {
+  &__title {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-heading);
+    margin: 0 0 var(--space-xs);
+
+    @include mobile {
+      font-size: var(--font-size-3xl);
+    }
+  }
+
+  &__updated {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-3xl);
+    font-style: italic;
+  }
+
+  &__content {
+    max-width: 800px;
+
+    h2 {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-heading);
+      margin: var(--space-2xl) 0 var(--space-md);
+    }
+
+    p {
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      line-height: var(--line-height-relaxed);
+      margin: 0 0 var(--space-md);
+    }
+
+    ul {
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-xl);
+    }
+
+    li {
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      line-height: var(--line-height-relaxed);
+      margin-bottom: var(--space-sm);
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--color-primary-dark);
+      }
+    }
+  }
 }

@@ -18,6 +18,33 @@ export class App {
   private readonly platformId = inject(PLATFORM_ID);
 
   constructor() {
+    this.seoMetaService.setStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'The Mind Takeaway',
+      url: 'https://www.themindtakeaway.com',
+      logo: 'https://www.themindtakeaway.com/assets/logo/logo-og.png',
+      description:
+        'Leadership coaching, workshops, and development programs for individuals, teams, and organisations. Based in Berlin and London.',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '2185 Davenport House, 261 Bolton Road',
+        addressLocality: 'Bury',
+        addressRegion: 'Greater Manchester',
+        postalCode: 'BL8 2NZ',
+        addressCountry: 'GB',
+      },
+      founder: [
+        { '@type': 'Person', name: 'Mira Culic Griffiths' },
+        { '@type': 'Person', name: 'Peter Griffiths' },
+      ],
+      sameAs: [
+        'https://www.linkedin.com/company/the-mind-takeaway',
+        'https://www.instagram.com/themindtakeaway/',
+        'https://www.facebook.com/themindtakeaway',
+      ],
+    });
+
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event) => {

@@ -25,7 +25,6 @@ export class Home {
   readonly currentTestimonial = computed(() => this.testimonials[this.currentTestimonialIndex()]);
   readonly clients: Client[] = CLIENTS;
   readonly spotifyUrl = SOCIAL_LINKS.spotify;
-  readonly newsletterEmail = signal('');
 
   constructor() {
     afterNextRender(() => {

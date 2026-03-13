@@ -59,6 +59,19 @@ export class SeoMetaService {
     }
   }
 
+  setStructuredData(data: Record<string, unknown>): void {
+    let script = this.document.querySelector(
+      'script[type="application/ld+json"]',
+    ) as HTMLScriptElement | null;
+
+    if (!script) {
+      script = this.document.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      this.document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(data);
+  }
+
   private updateCanonical(url?: string): void {
     let link = this.document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
 
