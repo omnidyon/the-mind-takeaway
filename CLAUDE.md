@@ -15,7 +15,7 @@ The current Wix site is fully client-side rendered (invisible to search engines)
 - **Location**: Berlin & London
 - **Services**: Leadership coaching, workshops, training, retreats, team coaching, founder support
 - **Content**: The Mind Takeaway Podcast (159 episodes, bimonthly)
-- **Full client brief**: `../../client-report.md`
+- **Full client brief**: `../client-report.md`
 
 ## Tech Stack
 
