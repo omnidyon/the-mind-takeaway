@@ -29,6 +29,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/podcast/podcast').then((m) => m.Podcast),
   },
   {
+    path: 'podcast/:slug',
+    loadComponent: () =>
+      import('./features/podcast-episode/podcast-episode').then((m) => m.PodcastEpisodePage),
+  },
+  {
     path: 'testimonials',
     loadComponent: () =>
       import('./features/testimonials/testimonials').then((m) => m.Testimonials),
@@ -49,6 +54,16 @@ export const routes: Routes = [
     path: 'ldp-case-study',
     loadComponent: () =>
       import('./features/case-study-ldp/case-study-ldp').then((m) => m.CaseStudyLdp),
+  },
+  {
+    path: 'mira-culic',
+    loadComponent: () =>
+      import('./features/mira-culic/mira-culic').then((m) => m.MiraCulic),
+  },
+  {
+    path: 'peter-griffiths',
+    loadComponent: () =>
+      import('./features/peter-griffiths/peter-griffiths').then((m) => m.PeterGriffiths),
   },
   {
     path: '**',

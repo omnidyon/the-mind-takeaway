@@ -1,0 +1,60 @@
+@if (episode(); as ep) {
+  <section class="section episode-page">
+    <div class="container">
+      <a routerLink="/podcast" class="episode-page__back">&larr; Back to Podcast</a>
+
+      <div class="episode-page__hero">
+        @if (ep.thumbnail) {
+          <img
+            [src]="ep.thumbnail"
+            [alt]="ep.title"
+            class="episode-page__artwork"
+          />
+        }
+        <div class="episode-page__info">
+          <h1 class="episode-page__title">{{ ep.title }}</h1>
+          <p class="episode-page__meta">Peter &amp; Mira · {{ formatDate(ep.date) }}</p>
+
+          <div class="episode-page__share">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
+            </svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+              <polyline points="16 6 12 2 8 6" /><line x1="12" y1="2" x2="12" y2="15" />
+            </svg>
+          </div>
+
+          @if (ep.audioUrl) {
+            <audio controls class="episode-page__player" preload="metadata">
+              <source [src]="ep.audioUrl" type="audio/mpeg" />
+            </audio>
+          }
+
+          <div class="episode-page__actions">
+            @if (ep.applePodcastsUrl) {
+              <app-button [href]="ep.applePodcastsUrl" [external]="true" variant="outline">
+                Apple Podcasts
+              </app-button>
+            }
+          </div>
+        </div>
+      </div>
+
+      @if (ep.description) {
+        <div class="episode-page__description">
+          <p>{{ ep.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+} @else if (notFound()) {
+  <section class="section">
+    <div class="container">
+      <h1>Episode Not Found</h1>
+      <p>The episode you're looking for doesn't exist.</p>
+      <app-button routerLink="/podcast" variant="primary">Back to Podcast</app-button>
+    </div>
+  </section>
+}

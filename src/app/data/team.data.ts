@@ -3,6 +3,7 @@ import { TeamMember } from '../core/models/team-member.model';
 export const TEAM: TeamMember[] = [
   {
     id: 'mira',
+    slug: 'mira-culic',
     name: 'Mira Culic Griffiths',
     role: 'Co-Founder, Transformational & Leadership Coach',
     bio: 'Co-Founder, Transformational and Clarity Coach for Leaders, Entrepreneurs & Executive Teams. Consultant to Digital Health and Medical Start-Ups.',
@@ -31,6 +32,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     id: 'peter',
+    slug: 'peter-griffiths',
     name: 'Peter Griffiths',
     role: 'Co-Founder, Leadership and Creativity Coach',
     bio: 'Co-Founder, Leadership and Creativity Coach. Mentor at European Innovation Council and SMEs Executive Agency (EISMEA). Women Leadership Programme.',

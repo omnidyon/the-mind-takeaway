@@ -1,12 +1,10 @@
 export interface PodcastEpisode {
-  id: string;
   title: string;
+  slug: string;
   description?: string;
   date: string;
-  duration: string;
-  location?: string;
-  spotifyId?: string;
-  applePodcastsUrl?: string;
+  durationMinutes?: number;
   thumbnail?: string;
-  guests?: string[];
+  applePodcastsUrl?: string;
+  audioUrl?: string;
 }

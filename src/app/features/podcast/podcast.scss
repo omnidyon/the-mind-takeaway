@@ -143,8 +143,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 
   &__thumb-wrapper {
+    position: relative;
     aspect-ratio: 1;
     border-radius: var(--border-radius-md);
     overflow: hidden;
@@ -154,6 +158,30 @@
 
   &:hover &__thumb-wrapper {
     box-shadow: var(--shadow-xl);
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  &:hover &__overlay {
+    opacity: 1;
+  }
+
+  &__play-icon {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+    transition: transform var(--transition-fast);
+  }
+
+  &:hover &__play-icon {
+    transform: scale(1.1);
   }
 
   &__thumb {

@@ -32,7 +32,7 @@
     <app-section-heading title="Meet The Team" />
     <div class="team-grid">
       @for (member of team; track member.id) {
-        <div class="team-card">
+        <a class="team-card" [routerLink]="'/' + member.slug">
           <div class="team-card__photo-wrapper">
             <img
               [src]="member.photo"
@@ -52,6 +52,7 @@
                 class="team-card__social-link"
                 target="_blank"
                 rel="noopener noreferrer"
+                (click)="$event.stopPropagation()"
               >
                 @if (social.platform === 'linkedin') {
                   <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
@@ -66,7 +67,7 @@
               </a>
             }
           </div>
-        </div>
+        </a>
       }
     </div>
   </div>

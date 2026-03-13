@@ -1,4 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Button } from '../../core/components/button/button';
 import { PODCAST_EPISODES } from '../../data/podcast-episodes.data';
 import { SOCIAL_LINKS } from '../../data/site.data';
@@ -9,7 +10,7 @@ const PAGE_SIZE = 10;
 @Component({
   selector: 'app-podcast',
   standalone: true,
-  imports: [Button],
+  imports: [Button, RouterLink],
   templateUrl: './podcast.html',
   styleUrl: './podcast.scss',
 })
