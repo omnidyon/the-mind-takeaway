@@ -45,6 +45,22 @@ export const SEO_CONFIG: Record<string, SeoMetaDefinition> = {
     canonicalUrl: `${BASE_URL}/leadership-development`,
     ogUrl: `${BASE_URL}/leadership-development`,
   },
+  '/team-coaching': {
+    ...defaults,
+    title: 'Team & Group Coaching — The Mind Takeaway',
+    description:
+      'Customised group coaching sessions for companies and teams. Improve communication, problem-solving, self-awareness, and accountability.',
+    canonicalUrl: `${BASE_URL}/team-coaching`,
+    ogUrl: `${BASE_URL}/team-coaching`,
+  },
+  '/training': {
+    ...defaults,
+    title: 'Workshops & Training — The Mind Takeaway',
+    description:
+      'Tailor-made training solutions covering leadership development, communication, diversity & inclusion, psychological safety, and more.',
+    canonicalUrl: `${BASE_URL}/training`,
+    ogUrl: `${BASE_URL}/training`,
+  },
   '/retreat': {
     ...defaults,
     title: 'Immersive Leadership Retreat — The Mind Takeaway',

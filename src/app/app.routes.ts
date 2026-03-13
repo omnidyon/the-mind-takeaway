@@ -21,6 +21,15 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'team-coaching',
+    loadComponent: () =>
+      import('./features/team-coaching/team-coaching').then((m) => m.TeamCoaching),
+  },
+  {
+    path: 'training',
+    loadComponent: () => import('./features/training/training').then((m) => m.Training),
+  },
+  {
     path: 'retreat',
     loadComponent: () => import('./features/retreat/retreat').then((m) => m.Retreat),
   },

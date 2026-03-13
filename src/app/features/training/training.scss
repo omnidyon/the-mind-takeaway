@@ -1,0 +1,116 @@
+@use 'app/styles/declarations' as *;
+
+// ============================================================
+// Hero
+// ============================================================
+.training-hero {
+  &__grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-3xl);
+    align-items: start;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  &__title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-heading);
+    line-height: var(--line-height-tight);
+    margin: 0;
+
+    @include mobile {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-primary);
+    margin: 0 0 var(--space-xl);
+  }
+
+  &__intro p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--space-lg);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ============================================================
+// Workshops
+// ============================================================
+.training-workshops {
+  &__title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-heading);
+    text-align: center;
+    margin: 0 0 var(--space-3xl);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.training-workshop {
+  background: var(--color-white);
+  padding: var(--space-xl);
+  border-radius: var(--border-radius-md);
+  border-left: 4px solid var(--color-primary);
+
+  &__title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    margin: 0 0 var(--space-sm);
+  }
+
+  &__text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+  }
+}
+
+// ============================================================
+// Disclaimer
+// ============================================================
+.training-disclaimer {
+  padding: var(--space-2xl) 0;
+
+  &__text {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    font-style: italic;
+  }
+}
+
+// ============================================================
+// CTA
+// ============================================================
+.training-cta {
+  text-align: center;
+}
